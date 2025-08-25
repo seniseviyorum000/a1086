@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titreşim Sitesi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+
+        .vibrate-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            border: none;
+            color: white;
+            padding: 20px 40px;
+            font-size: 1.5em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+            margin: 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .vibrate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255, 107, 107, 0.6);
+        }
+
+        .vibrate-btn:active {
+            transform: translateY(0);
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .pattern-btn {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1em;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(78, 205, 196, 0.4);
+        }
+
+        .pattern-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(78, 205, 196, 0.6);
+        }
+
+        .info {
+            color: #666;
+            margin-top: 20px;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .status {
+            margin: 20px 0;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .status.show {
+            opacity: 1;
+        }
+
+        .status.success {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+            border: 1px solid #4caf50;
+        }
+
+        .status.error {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+            border: 1px solid #f44336;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .emoji {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .patterns {
+            margin-top: 30px;
+        }
+
+        .patterns h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <span class="emoji">📱</span>
+        <h1>Titreşim Testi</h1>
+        
+        <button class="vibrate-btn" onclick="simpleVibrate()">
+            TİTRE!
+        </button>
+
+        <div class="status" id="status"></div>
+
+        <div class="patterns">
+            <h3>Titreşim Desenleri</h3>
+            <button class="pattern-btn" onclick="patternVibrate([200, 100, 200])">
+                Kısa-Kısa
+            </button>
+            <button class="pattern-btn" onclick="patternVibrate([500, 200, 500])">
+                Uzun-Uzun
+            </button>
+            <button class="pattern-btn" onclick="patternVibrate([100, 50, 100, 50, 100])">
+                Hızlı Seri
+            </button>
+            <button class="pattern-btn" onclick="patternVibrate([1000])">
+                Sürekli
+            </button>
+        </div>
+
+        <div class="info">
+            <strong>Not:</strong> Bu özellik sadece mobil cihazlarda çalışır. 
+            Tarayıcınızın titreşim özelliğini desteklemesi gerekir.
+            İlk kullanımda izin vermeniz istenebilir.
+        </div>
+    </div>
+
+    <script>
+        function showStatus(message, type = 'success') {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status show ${type}`;
+            
+            setTimeout(() => {
+                status.classList.remove('show');
+            }, 3000);
+        }
+
+        function simpleVibrate() {
+            if ('vibrate' in navigator) {
+                navigator.vibrate(400); // 400ms titreşim
+                showStatus('Telefon titriyor! 📳', 'success');
+            } else {
+                showStatus('Titreşim desteklenmiyor 😞', 'error');
+            }
+        }
+
+        function patternVibrate(pattern) {
+            if ('vibrate' in navigator) {
+                navigator.vibrate(pattern);
+                showStatus(`Desen aktif: ${pattern.join('-')}ms`, 'success');
+            } else {
+                showStatus('Titreşim desteklenmiyor 😞', 'error');
+            }
+        }
+
+        // Sayfa yüklendiğinde titreşim desteğini kontrol et
+        window.addEventListener('load', function() {
+            if (!('vibrate' in navigator)) {
+                showStatus('Bu cihaz titreşim desteklemiyor', 'error');
+            }
+        });
+
+        // Butonlara dokunma efekti ekle
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('touchstart', function() {
+                if ('vibrate' in navigator) {
+                    navigator.vibrate(50); // Hafif dokunma titreşimi
+                }
+            });
+        });
+    </script>
+</body>
+</html>
